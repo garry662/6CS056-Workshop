@@ -28,6 +28,7 @@
                         <a href="{{ route('courses.show', $course) }}">View</a>
                         <a href="{{ route('courses.edit', $course) }}">Edit</a>
                         <x-delete-form :action="route('courses.destroy', $course)" />
+                        <small>(Owner: {{ $course->user->name }})</small>
                     </td>
                 </tr>
             @empty
