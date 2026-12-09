@@ -35,7 +35,7 @@ class StudentController extends Controller
         $page = min($page, $lastPage);
 
         $students = $query
-            ->latest()
+            ->orderBy('id', 'asc')
             ->skip(($page - 1) * $perPage)
             ->take($perPage)
             ->get();

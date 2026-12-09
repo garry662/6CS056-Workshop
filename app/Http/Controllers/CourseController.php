@@ -13,8 +13,8 @@ public function index(Request $request)
 {
 $user = $request->user();
 $courses = $user->isAdmin()
-? Course::with('user')->latest()->get()
-: $user->courses()->with('user')->latest()->get();
+? Course::with('user')->orderBy('id', 'asc')->get()
+: $user->courses()->with('user')->orderBy('id', 'asc')->get();
 return view('course.list', ['courses' => $courses]);
 }
 
@@ -24,8 +24,8 @@ public function search(Request $request)
     $user = $request->user();
 
     $query = $user->isAdmin()
-        ? Course::with('user')->latest()
-        : $user->courses()->with('user')->latest();
+        ? Course::with('user')->orderBy('id', 'asc')
+        : $user->courses()->with('user')->orderBy('id', 'asc');
 
     if ($search !== null && trim($search) !== '') {
         $query->where('name', 'like', '%' . trim($search) . '%');
