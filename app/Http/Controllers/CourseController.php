@@ -17,6 +17,22 @@ $courses = $user->isAdmin()
 : $user->courses()->with('user')->latest()->get();
 return view('course.list', ['courses' => $courses]);
 }
+
+public function search(Request $request)
+{
+    $search = $request->query('search', '');
+    $user = $request->user();
+
+    $query = $user->isAdmin()
+        ? Course::with('user')->latest()
+        : $user->courses()->with('user')->latest();
+
+    if ($search !== null && trim($search) !== '') {
+        $query->where('name', 'like', '%' . trim($search) . '%');
+    }
+
+    return response()->json($query->get());
+}
 public function create()
 {
 return view('course.create');

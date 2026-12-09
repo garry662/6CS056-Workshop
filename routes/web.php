@@ -16,7 +16,11 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.store');
 });
 // Only for logged-in users
 Route::middleware('auth')->group(function () {
-Route::resource('students', StudentController::class);
-Route::resource('courses', CourseController::class);
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/students/data', [StudentController::class, 'data'])->name('students.data');
+    Route::resource('students', StudentController::class);
+
+    Route::get('courses/search', [CourseController::class, 'search'])->name('courses.search');
+    Route::resource('courses', CourseController::class);
+
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
